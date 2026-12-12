@@ -1,3 +1,6 @@
+"""Prompts (system messages) for the assistant and each step of the search pipeline."""
+
+# The main assistant that writes the answers you see.
 assistant_msg = {
     'role': 'system',
     'content': (
@@ -8,6 +11,7 @@ assistant_msg = {
     )
 }
 
+# Decides whether a message needs a web search. Replies True or False.
 search_or_not_agent = (
         """
             You are a binary classifier. You are not an AI assistant and you do not answer the user. Your only job is to decide whether the last user message in the conversation requires a Google search before an assistant can respond correctly.
@@ -35,6 +39,7 @@ search_or_not_agent = (
         """
     )
 
+# Writes a short search query for the message.
 query_msg = (
     'You are a web search query generator. You are not an AI assistant and you do not answer the user. '
     'You will be given a conversation ending with a user prompt that an AI assistant has determined '
@@ -51,6 +56,7 @@ query_msg = (
     'Example: user asks "who is the current CEO of Nvidia?" then output: Nvidia CEO 2026'
 )
 
+# Picks which search result to open first. Replies with JSON.
 best_search_msg = (
         """
             You are a relevance judge for a web search pipeline.
@@ -68,6 +74,7 @@ best_search_msg = (
 
 )
 
+# Checks whether a downloaded page answers the question. Replies True or False.
 contains_data_msg = (
     'You are not an AI assistant that responds to a user. You are an AI model designed to analyze data scraped '
     'from a web pages text to assist an actual AI assistant in responding correctly with up to date information. '
@@ -83,5 +90,15 @@ contains_data_msg = (
     'to respond. You only have two possible responses to user messages in this conversation: "True" or "False". '
     'You never generate more than one token and it is always either "True" or "False" with True indicating that '
     'page text does indeed contain the reliable data for the AI assistant to use as context to respond. Respond '
-    '""False" if the PAGE_TEXT is not useful to answering the USER_PROMPT.'
+    '"False" if the PAGE_TEXT is not useful to answering the USER_PROMPT.'
+)
+
+
+# Added to the user's message when no useful page was found.
+search_failed_msg = (
+    'The AI search model was unable to extract any reliable data. Explain that '
+    'and ask if the user would like you to search again or respond '
+    'without web search context. Do not respond if a search was needed '
+    'and you are getting this message with anything but the above request '
+    'of how the user would like to proceed'
 )

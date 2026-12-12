@@ -1,6 +1,5 @@
-ollama==0.6.5
-httpx==0.28.1
-trafilatura==1.12.2
-beautifulsoup4==4.12.3
-colorama==0.4.6
 requests
+trafilatura==1.12.2
+ddgs
+langchain-nvidia-ai-endpoints
+python-dotenv
